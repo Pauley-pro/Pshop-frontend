@@ -1,8 +1,8 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Image from "next/image";
-import { usePathname } from "@/lib/router-compat";
+import { usePathname, useNavigate } from "@/lib/router-compat";
 import { Link } from "@/lib/router-compat";
 import {
   RxDashboard,
@@ -17,8 +17,12 @@ import {
   FiGrid,
   FiChevronRight,
   FiX,
+  FiLogOut,
 } from "react-icons/fi";
 import { HiOutlineBuildingStorefront } from "react-icons/hi2";
+import { useDispatch } from "react-redux";
+import { toast } from "react-toastify";
+import { logoutUser } from "@/redux/actions/user";
 
 type AdminSideBarProps = {
   active?: number;
@@ -109,6 +113,21 @@ const AdminSideBar = ({
   onClose,
 }: AdminSideBarProps) => {
   const pathname = usePathname();
+  const navigate = useNavigate();
+  const dispatch: any = useDispatch();
+  const [loggingOut, setLoggingOut] = useState(false);
+
+  const logoutHandler = async () => {
+    if (loggingOut) return;
+    setLoggingOut(true);
+    try {
+      await dispatch(logoutUser());
+      toast.success("Logged out successfully.");
+      navigate("/login");
+    } finally {
+      setLoggingOut(false);
+    }
+  };
 
   return (
     <>
@@ -234,6 +253,20 @@ const AdminSideBar = ({
           ))}
         </nav>
 
+        <div className="shrink-0 border-t border-white/10 p-3">
+          <button
+            type="button"
+            onClick={logoutHandler}
+            disabled={loggingOut}
+            aria-label="Log out of admin dashboard"
+            className="flex min-h-[46px] w-full items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium text-red-200 transition hover:bg-red-500/15 hover:text-red-100 disabled:opacity-60"
+          >
+            <FiLogOut size={19} className="shrink-0" />
+            <span className="flex-1 text-left">
+              {loggingOut ? "Logging out…" : "Log Out"}
+            </span>
+          </button>
+        </div>
       </aside>
     </>
   );

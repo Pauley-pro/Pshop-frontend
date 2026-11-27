@@ -20,6 +20,12 @@ export const userReducer = createReducer(initialState, {
     state.error = action.payload;
     state.isAuthenticated = false;
   },
+  LogoutUserSuccess: (state) => {
+    state.loading = false;
+    state.error = null;
+    state.isAuthenticated = false;
+    state.user = null;
+  },
 
   // update user information
   updateUserInfoRequest: (state) => {

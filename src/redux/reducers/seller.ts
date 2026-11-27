@@ -20,6 +20,12 @@ export const sellerReducer = createReducer(initialState, {
     state.error = action.payload;
     state.isSeller = false;
   },
+  LogoutSellerSuccess: (state) => {
+    state.isLoading = false;
+    state.error = null;
+    state.isSeller = false;
+    state.seller = null;
+  },
 
   // get all sellers ---admin
   getAllSellersRequest: (state) => {

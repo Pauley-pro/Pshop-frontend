@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import {
   AiOutlineFolderAdd,
   AiOutlineGift,
@@ -9,20 +9,40 @@ import {
   FiPackage,
   FiShoppingBag,
   FiChevronRight,
+  FiLogOut,
 } from "react-icons/fi";
 import { MdOutlineLocalOffer } from "react-icons/md";
 import { RxDashboard } from "react-icons/rx";
 import { VscNewFile } from "react-icons/vsc";
 import { CiMoneyBill, CiSettings } from "react-icons/ci";
-import { Link } from "@/lib/router-compat";
+import { Link, useNavigate } from "@/lib/router-compat";
 import { BiMessageSquareDetail } from "react-icons/bi";
 import { HiOutlineReceiptRefund } from "react-icons/hi";
+import { useDispatch } from "react-redux";
+import { toast } from "react-toastify";
+import { logoutSeller } from "@/redux/actions/user";
 
 interface DashboardSideBarProps {
   active: number;
 }
 
 const DashboardSideBar = ({ active }: DashboardSideBarProps) => {
+  const navigate = useNavigate();
+  const dispatch: any = useDispatch();
+  const [loggingOut, setLoggingOut] = useState(false);
+
+  const logoutHandler = async () => {
+    if (loggingOut) return;
+    setLoggingOut(true);
+    try {
+      await dispatch(logoutSeller());
+      toast.success("Logged out successfully.");
+      navigate("/shop-login");
+    } finally {
+      setLoggingOut(false);
+    }
+  };
+
   const menuItems = [
     {
       id: 1,
@@ -147,6 +167,22 @@ const DashboardSideBar = ({ active }: DashboardSideBarProps) => {
             </Link>
           );
         })}
+      </div>
+
+      <div className="mt-4 border-t border-slate-200 pt-3">
+        <button
+          type="button"
+          onClick={logoutHandler}
+          disabled={loggingOut}
+          aria-label="Log out of seller dashboard"
+          title="Log Out"
+          className="group flex min-h-[46px] w-full items-center justify-center gap-3 rounded-xl px-2 text-red-600 transition hover:bg-red-50 disabled:opacity-60 min-[800px]:justify-start min-[800px]:px-3"
+        >
+          <FiLogOut size={21} className="shrink-0" />
+          <span className="hidden flex-1 truncate text-left text-[13px] font-semibold min-[800px]:block">
+            {loggingOut ? "Logging out…" : "Log Out"}
+          </span>
+        </button>
       </div>
     </nav>
   );

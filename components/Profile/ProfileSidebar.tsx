@@ -1,11 +1,10 @@
 "use client";
 
 import React, { useState } from "react";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "@/lib/router-compat";
-import axios from "axios";
 import { toast } from "react-toastify";
-import { server } from "@/lib/server";
+import { logoutUser } from "@/redux/actions/user";
 import {
   AiOutlineLogin,
   AiOutlineMessage,
@@ -30,6 +29,7 @@ type ProfileSidebarProps = {
 
 const ProfileSidebar = ({ setActive, active }: ProfileSidebarProps) => {
   const navigate = useNavigate();
+  const dispatch: any = useDispatch();
   const { user } = useSelector((state: any) => state.user);
   const [loggingOut, setLoggingOut] = useState(false);
 
@@ -50,11 +50,9 @@ const ProfileSidebar = ({ setActive, active }: ProfileSidebarProps) => {
     if (loggingOut) return;
     setLoggingOut(true);
     try {
-      const response = await axios.get(`${server}/user/logout`, { withCredentials: true });
-      toast.success(response.data?.message || "Logged out successfully.");
+      await dispatch(logoutUser());
+      toast.success("Logged out successfully.");
       navigate("/login");
-    } catch (error: any) {
-      toast.error(error?.response?.data?.message || "Unable to log out. Please try again.");
     } finally {
       setLoggingOut(false);
     }

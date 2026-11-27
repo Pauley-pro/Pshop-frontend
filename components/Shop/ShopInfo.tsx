@@ -5,7 +5,8 @@ import React, { useEffect, useState } from "react";
 import { Link, useParams } from "@/lib/router-compat";
 import { server } from "@/lib/server";
 import Loader from "../Layout/Loader";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
+import { logoutSeller } from "@/redux/actions/user";
 import {
   FiMapPin,
   FiPhone,
@@ -27,6 +28,7 @@ const ShopInfo: React.FC<ShopInfoProps> = ({ isOwner }) => {
   const [data, setData] = useState<any>({});
   const [isLoading, setIsLoading] = useState(true);
   const [loggingOut, setLoggingOut] = useState(false);
+  const dispatch: any = useDispatch();
 
   const { id } = useParams();
   const { products = [] } = useSelector((state: any) => state.products);
@@ -94,16 +96,9 @@ const ShopInfo: React.FC<ShopInfoProps> = ({ isOwner }) => {
     setLoggingOut(true);
 
     try {
-      await axios.get(`${server}/shop/logout`, {
-        withCredentials: true,
-      });
-
+      await dispatch(logoutSeller());
       toast.success("Logged out successfully.");
       window.location.reload();
-    } catch (error: any) {
-      toast.error(
-        error?.response?.data?.message ?? "Unable to log out."
-      );
     } finally {
       setLoggingOut(false);
     }

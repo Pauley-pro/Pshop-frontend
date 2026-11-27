@@ -14,10 +14,10 @@ export const loadUser = () => async (dispatch) => {
       type: "LoadUserSuccess",
       payload: data.user,
     });
-  } catch (error) {
+  } catch (error: any) {
     dispatch({
       type: "LoadUserFail",
-      payload: error.response.data.message,
+      payload: error?.response?.data?.message || "Unable to load user.",
     });
   }
 };
@@ -35,11 +35,37 @@ export const loadSeller = () => async (dispatch) => {
       type: "LoadSellerSuccess",
       payload: data.seller,
     });
-  } catch (error) {
+  } catch (error: any) {
     dispatch({
       type: "LoadSellerFail",
-      payload: error.response.data.message,
+      payload: error?.response?.data?.message || "Unable to load seller.",
     });
+  }
+};
+
+// log out user
+export const logoutUser = () => async (dispatch) => {
+  // Clear the local session first so the UI logs out immediately, even if the
+  // API request is slow or the backend is temporarily unreachable.
+  dispatch({ type: "LogoutUserSuccess" });
+
+  try {
+    await axios.get(`${server}/user/logout`, { withCredentials: true });
+  } catch (error) {
+    // The httpOnly cookie could not be cleared; the local session is already
+    // cleared. It will be re-checked on the next loadUser call.
+  }
+};
+
+// log out seller
+export const logoutSeller = () => async (dispatch) => {
+  dispatch({ type: "LogoutSellerSuccess" });
+
+  try {
+    await axios.get(`${server}/shop/logout`, { withCredentials: true });
+  } catch (error) {
+    // The httpOnly cookie could not be cleared; the local session is already
+    // cleared. It will be re-checked on the next loadSeller call.
   }
 };
 
