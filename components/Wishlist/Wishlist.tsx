@@ -419,13 +419,9 @@ const WishlistSingle = ({
               <FiShoppingCart size={15} />
               Add to Cart
             </button>
-
           </div>
-
         </div>
-
       </div>
-
     </article>
   );
 };
