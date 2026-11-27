@@ -11,10 +11,10 @@ export default function RoutePage() {
     <Suspense fallback={<div>Loading...</div>}>
       <Guard>
         <div>
-                <Header />
-                <TrackOrder />
-                <Footer />
-            </div>
+          <Header />
+          <TrackOrder />
+          <Footer />
+        </div>
       </Guard>
     </Suspense>
   );
