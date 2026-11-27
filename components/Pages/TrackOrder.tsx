@@ -4,7 +4,7 @@ import React from "react";
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useParams } from "@/lib/router-compat";
-import { getAllOrdersOfUser } from "/Users/user/Desktop/Pshop/frontend/src/redux/actions/order"
+import { getAllOrdersOfUser } from "@/redux/actions/order";
 
 
 // ---- Profile/TrackOrder ----
