@@ -40,6 +40,7 @@ export default function Providers({ children }: { children: React.ReactNode }) {
       {children}
       <ToastContainer
         position="top-center"
+        style={{ zIndex: 30000 }}
         autoClose={5000}
         hideProgressBar={false}
         newestOnTop={false}

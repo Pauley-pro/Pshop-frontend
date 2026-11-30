@@ -2,6 +2,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
+import { createPortal } from "react-dom";
 import Button from "@mui/material/Button";
 import { DataGrid } from "@mui/x-data-grid";
 import { useDispatch, useSelector } from "react-redux";
@@ -247,7 +248,7 @@ const AdminDashboardCategories = () => {
   const CategoryModal = ({ mode }: { mode: "create" | "edit" }) => {
     const isEdit = mode === "edit";
 
-    return (
+    const modal = (
       <div
         className="fixed inset-0 z-[20000] flex items-center justify-center overflow-y-auto bg-slate-950/60 p-4 backdrop-blur-sm"
         onMouseDown={(e) => {
@@ -393,6 +394,8 @@ const AdminDashboardCategories = () => {
         </div>
       </div>
     );
+
+    return typeof document === "undefined" ? null : createPortal(modal, document.body);
   };
 
   return (
