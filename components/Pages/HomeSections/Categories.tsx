@@ -51,19 +51,7 @@ const Categories = () => {
         </button>
       </div>
 
-      {categoriesLoading ? (
-        <div
-          role="status"
-          aria-live="polite"
-          aria-busy="true"
-          className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
-        >
-          <span className="sr-only">Loading categories…</span>
-          {Array.from({ length: 8 }).map((_, index) => (
-            <CategoryCardSkeleton key={index} />
-          ))}
-        </div>
-      ) : categoryOptions.length > 0 ? (
+      {categoryOptions.length > 0 ? (
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {categoryOptions.map((category, index) => (
             <button
@@ -88,6 +76,21 @@ const Categories = () => {
               )}
               <div aria-hidden="true" className="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full border-[14px] border-white/30" />
             </button>
+          ))}
+        </div>
+      ) : categoriesLoading ? (
+        <div
+          role="status"
+          aria-live="polite"
+          aria-busy="true"
+          className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+        >
+          <span className="sr-only">Loading categories…</span>
+          {Array.from({ length: 8 }).map((_, index) => (
+            <CategoryCardSkeleton
+              key={index}
+              accent={categoryAccents[index % categoryAccents.length]}
+            />
           ))}
         </div>
       ) : (

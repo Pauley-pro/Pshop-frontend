@@ -2,14 +2,13 @@
 
 import { useSelector } from "react-redux";
 import EventCard from "@components/Events/EventCard";
-import EventCardSkeleton from "@components/Skeletons/EventCardSkeleton";
 import {
   FiZap,
   FiTag,
 } from "react-icons/fi";
 
 const Events = () => {
-  const { allEvents = [], allEventsLoaded = false, isLoading } = useSelector(
+  const { allEvents = [] } = useSelector(
     (state: any) => state.events
   );
 
@@ -22,7 +21,7 @@ const Events = () => {
     return Number.isFinite(finishDate) && finishDate > now;
   });
 
-  if (allEventsLoaded && activeEvents.length === 0) return null;
+  if (activeEvents.length === 0) return null;
 
   return (
     <section className="relative isolate overflow-hidden bg-gradient-to-b from-white via-slate-50/70 to-white py-12 sm:py-16 lg:py-20">
@@ -84,28 +83,14 @@ const Events = () => {
         </div>
 
         {/* Product grid */}
-        {isLoading ? (
-          <div
-            role="status"
-            aria-live="polite"
-            aria-busy="true"
-            className="grid grid-cols-1 items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
-          >
-            <span className="sr-only">Loading deals…</span>
-            {Array.from({ length: 4 }).map((_, index) => (
-              <EventCardSkeleton key={index} />
-            ))}
-          </div>
-        ) : activeEvents.length > 0 ? (
-          <div className="grid grid-cols-1 items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {activeEvents.map((event: any) => (
-              <EventCard key={event._id} data={event} active />
-            ))}
-          </div>
-        ) : null}
+        <div className="grid grid-cols-1 items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {activeEvents.map((event: any) => (
+            <EventCard key={event._id} data={event} active />
+          ))}
+        </div>
 
         {/* Bottom note */}
-        {!isLoading && activeEvents.length > 0 && (
+        {activeEvents.length > 0 && (
           <div className="mt-8 flex flex-col items-center justify-center gap-2 text-center sm:flex-row">
             <FiZap className="text-orange-500" />
             <p className="text-xs leading-6 text-slate-500 sm:text-sm">

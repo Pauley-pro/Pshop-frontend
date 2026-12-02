@@ -45,7 +45,13 @@ const TopSeller = () => {
         </button>
       </div>
 
-      {trendingLoading ? (
+      {trendingProducts.length > 0 ? (
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
+          {trendingProducts.map((product: any) => (
+            <ProductCard data={product} featured key={product._id} />
+          ))}
+        </div>
+      ) : trendingLoading ? (
         <div
           role="status"
           aria-live="polite"
@@ -55,12 +61,6 @@ const TopSeller = () => {
           <span className="sr-only">Loading trending products…</span>
           {Array.from({ length: 4 }).map((_, index) => (
             <ProductCardSkeleton key={index} featured />
-          ))}
-        </div>
-      ) : trendingProducts.length > 0 ? (
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
-          {trendingProducts.map((product: any) => (
-            <ProductCard data={product} featured key={product._id} />
           ))}
         </div>
       ) : (

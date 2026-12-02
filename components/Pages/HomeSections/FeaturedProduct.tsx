@@ -75,7 +75,13 @@ const FeaturedProduct = () => {
         </div>
       </div>
 
-      {isLoading ? (
+      {featuredProducts.length > 0 ? (
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
+          {featuredProducts.map((product: any) => (
+            <ProductCard data={product} featured key={product._id} />
+          ))}
+        </div>
+      ) : isLoading ? (
         <div
           role="status"
           aria-live="polite"
@@ -85,12 +91,6 @@ const FeaturedProduct = () => {
           <span className="sr-only">Loading featured products…</span>
           {Array.from({ length: 8 }).map((_, index) => (
             <ProductCardSkeleton key={index} featured />
-          ))}
-        </div>
-      ) : featuredProducts.length > 0 ? (
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
-          {featuredProducts.map((product: any) => (
-            <ProductCard data={product} featured key={product._id} />
           ))}
         </div>
       ) : (
