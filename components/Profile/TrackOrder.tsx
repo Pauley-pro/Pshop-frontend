@@ -571,12 +571,14 @@ const TrackOrder = () => {
               </div>
             </div>
 
+            {/*
             <Link href="/user/orders">
               <span className="inline-flex cursor-pointer items-center gap-2 text-sm font-bold text-[#ff5a1f] hover:underline">
                 View Order History
                 <FiArrowRight size={16} />
               </span>
             </Link>
+            */}
           </div>
         )}
       </div>

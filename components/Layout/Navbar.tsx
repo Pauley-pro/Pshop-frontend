@@ -205,7 +205,6 @@ const Navbar = ({ activeHeading, active, compact = false }: NavbarProps) => {
             <span className="whitespace-nowrap">Customer support</span>
           </div>
           <div className="flex items-center gap-5">
-            <Link href="/track-order" className="transition hover:text-orange-300">Track order</Link>
             <Link href="/help" className="transition hover:text-orange-300">Help</Link>
             {isAuthenticated ? (
               <Link href="/profile" className="transition hover:text-orange-300">My account</Link>
